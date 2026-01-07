@@ -1,0 +1,109 @@
+{
+  "prediction_cmd": "python Scripts/PDB/hsexpo.py {input_file}",
+  "inputs": [
+    {
+      "name": "input_file",
+      "flag": "",
+      "description": "Path to PDB input file for solvent exposure calculation",
+      "extension": ".pdb",
+      "required": true,
+      "remote_path": "/root/input.pdb",
+      "input_type": "file"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "solvent_exposure_results",
+      "description": "Solvent exposure calculation results printed to stdout",
+      "extension": "",
+      "remote_path": "",
+      "enable_flag": ""
+    }
+  ],
+  "example_inputs": {
+    "input_file": "Tests/PDB/2BEG.pdb"
+  },
+  "checkpoint_names": [],
+  "default_checkpoint": null,
+  "checkpoint_url": null,
+  "sync_patterns": [
+    "Scripts/PDB/hsexpo.py",
+    "Bio/**/*.py",
+    "Tests/**/*.pdb"
+  ],
+  "docker_image": null,
+  "docker_working_dir": null,
+  "gpu_required": false,
+  "repository_type": "bioinformatics_library",
+  "is_prediction_model": false,
+  "note": "Biopython is a bioinformatics library. The hsexpo.py script calculates solvent exposure for protein structures. This is NOT a machine learning prediction model but rather a structural analysis tool.",
+  "setup_method": "pip_install",
+  "conda_packages": [],
+  "pip_packages": [
+    "numpy",
+    "matplotlib",
+    "reportlab",
+    "networkx",
+    "igraph>=0.10.0",
+    "rdflib",
+    "mmtf-python",
+    "scipy"
+  ],
+  "conda_channels": null,
+  "conda_protected": [],
+  "foundation_packages": [
+    "numpy",
+    "scipy"
+  ],
+  "stable_packages": [
+    "matplotlib",
+    "reportlab",
+    "networkx",
+    "igraph>=0.10.0",
+    "rdflib",
+    "mmtf-python"
+  ],
+  "runtime_packages": [],
+  "gpu_type": null,
+  "setup_script": null,
+  "environment_file": null,
+  "repo_install_cmd": "pip install --no-deps -e .",
+  "checkpoint_download_cmd": null,
+  "special_pip_commands": [],
+  "redirect_repo": null,
+  "script_path": null,
+  "execution_strategy": "Based on the README and documentation, I have sufficient information to extract the execution strategy. Biopython is a Python library, not a prediction tool or container-based application, so the strategy will reflect its nature as an importable Python package.\n\n```\nSTRATEGY: Biopython\n\nSUMMARY: Python library for computational molecular biology\n\nSETUP FLOW:\n1. Install package - pip install biopython\n2. (Optional) Install from source - pip install -e . (in repo root)\n3. (Optional) Run tests - python setup.py test\n\nENV ACTIVATION: none required\n\nPREDICTION PATTERN: Import as Python module (from Bio import <module>), then use programmatically\n\nSPECIAL CONSIDERATIONS:\n- NumPy is automatically installed as dependency\n- Optional dependencies (ReportLab, matplotlib, networkx, etc.) installed only if specific Bio modules needed\n- Tests can run offline with --offline flag to skip network-dependent tests\n- Pre-compiled binary wheels available on PyPI (fast install, no compiler needed)\n- Source compilation requires Python dev headers and C compiler if building from source\n- Designed as a library, not a CLI tool - usage is via Python import statements\n- Multiple modules for different bioinformatics tasks (SeqIO, Phylo, Blast, etc.)\n\nGITHUB DEPENDENCIES:\nNone - all dependencies available via PyPI/conda\n\nWORKING DIR: repo root (for development/testing), or any directory (for usage as installed package)\n```",
+  "_haiku_review": {
+    "review": "Review parsing failed after retry: 1 validation error for AnalysisReviewResult\n  Invalid JSON: EOF while parsing a string at line 24 column 245 [type=json_invalid, input_value='{\\n  \"review\": \"Critical...g to execute the script', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid",
+    "has_crucial_fixes": null,
+    "fixes": [],
+    "cost_usd": 0.006792
+  },
+  "_fallbacks": {
+    "fallbacks_used": [
+      "phase2_extraction",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "phase2_extraction",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_validation": {
+    "errors": [],
+    "warnings": [
+      "example_inputs.input_file: File exists but not covered by sync_patterns: Tests/PDB/2BEG.pdb"
+    ],
+    "auto_fixed": true
+  }
+}
